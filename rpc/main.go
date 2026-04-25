@@ -139,6 +139,19 @@ func fetchAndUpdateMetrics(apiClient *client.APIClient, device *DeviceConfig) er
 				return fmt.Errorf("failed to update wifi metrics: %w", err)
 			}
 		}
+	case "PlugUSG4":
+		err := SwitchGetStatus.UpdateSwitchGetStatusMetrics(apiClient, 0, device.Mac)
+		if err != nil {
+			return fmt.Errorf("failed to update switch status metrics: %w", err)
+		}
+		err = SwitchGetConfig.UpdateSwitchGetConfigMetrics(apiClient, 0, device.Mac)
+		if err != nil {
+			return fmt.Errorf("failed to update switch conig metrics: %w", err)
+		}
+		err = WiFiGetStatus.UpdateWiFiGetStatusMetrics(apiClient, device.Mac)
+		if err != nil {
+			return fmt.Errorf("failed to update wifi metrics: %w", err)
+		}
 	case "PlusPlugS":
 		err := SwitchGetStatus.UpdateSwitchGetStatusMetrics(apiClient, 0, device.Mac)
 		if err != nil {
